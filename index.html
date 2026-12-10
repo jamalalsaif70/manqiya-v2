@@ -27,7 +27,7 @@ figure{margin:0;cursor:zoom-in;text-align:center}figure svg{width:100%}figure.bi
 <body>
 <form id="gate"><h1>مركّب المنقية</h1><label>كود التفعيل<input id="code" autocomplete="off" autocapitalize="characters" dir="ltr" required></label><button class="main">تفعيل</button><p id="gmsg" class="bad" role="alert"></p></form>
 <main hidden>
-<h1>مركّب المنقية</h1>
+<h1>مركّب المنقية <small id="ver" style="font-size:.5em;color:var(--mute)">الإصدار 2.1</small></h1>
 <p>ارفع بطاقات الإبل، راجع الأرقام، ثم ركّب. قائمتك تُحفظ في هذا الجهاز فقط.</p>
 <nav><button data-v="herd" aria-pressed="true">تركيب المنقية</button><button data-v="prod" aria-pressed="false">الإنتاج</button></nav>
 <div id="herd">
@@ -316,7 +316,7 @@ const norm=x=>String(x||'').replace(/[أإ]/g,'ا').trim();
   let r=null;try{r=k>1&&await ask({type:'solve',args:[pool,k,+$('time').value,goal,X]})}finally{$('go').disabled=false}
   o.textContent='';
   if(bad.length)o.append(el('p','استبعدت '+bad.length+' تحتاج مراجعة قبل دخولها الحساب. شف عمود القراءة.','bad'));
-  if(!r){o.append(el('p','لا تكفي الإبل المطابقة ('+pool.length+') أو أن الثابتة أكثر من العدد.','bad'));return}
+  if(!r){o.append(el('p','لا تكفي الإبل المطابقة ('+pool.length+') لتركيب '+k+'.','bad'));diagnose(o,k);return}
   o.append(el('h2','أفضل ما وجدته: الفرق '+r.d+'، المجموع '+r.tot.toLocaleString('en'),r.p?'bad':'good'));
   if(r.p&&goal!=='min')o.append(el('p','لم أجد تركيبة تحقق الفرق المطلوب، وهذه الأقرب.','bad'));
   const use=el('button','استبعد هذه وركّب منقية ثانية');use.onclick=()=>{r.ids.forEach(i=>pool[i].mode=2);save();draw();$('go').click()};
@@ -329,6 +329,22 @@ const norm=x=>String(x||'').replace(/[أإ]/g,'ا').trim();
   extras(o,t,r.ids.map(i=>pool[i]),pool);
  },50);
 };
+function whyOut(c){
+ if(c.mode==2)return'مستبعدة بيدك';const st=status(c);if(st!=='جاهزة')return st;
+ const sex=$('sex').value;if(sex&&(c.sex||'أنثى')!==sex)return'الجنس لا يطابق ('+(c.sex||'أنثى')+')';
+ if(!inRange(c)){return $('br').value&&c.breed!==$('br').value?'اللون لا يطابق ('+(c.breed||'غير محدد')+')':'المجموع '+sum(c)+' خارج حدود البطولة'}
+ const gap=$('gap').value;if(gap!==''&&c.gap>+gap)return'التباعد أعلى من المسموح';
+ if(c.market&&$('market').value!=='1')return'من السوق (خيار نياق السوق: لا تدخل)';return''}
+function diagnose(o,k){
+ const cnt={};for(const c of C){const w=whyOut(c);if(w)cnt[w]=(cnt[w]||0)+1}
+ const box=el('div');box.append(el('h2','لماذا لا تكفي؟ إجمالي الإبل '+C.length));
+ Object.entries(cnt).sort((a,b)=>b[1]-a[1]).forEach(([w,n])=>box.append(el('p',n+' ناقة: '+w)));
+ if(!Object.keys(cnt).length)box.append(el('p','كلها مقبولة، لكن عددها أقل من '+k+'.'));
+ const miss=C.filter(c=>c.mode!=2&&status(c)==='تحتاج مراجعة'&&!c.total&&!c.unsure);
+ if(miss.length){box.append(el('p','يوجد '+miss.length+' ناقة صفاتها سليمة لكن مجموعها المطبوع لم يُقرأ (بيانات قديمة). إن راجعتها، تقدر تعتمدها:'));
+  const b=el('button','اعتماد هذه الإبل ('+miss.length+')');b.onclick=()=>{miss.forEach(c=>c.ok=true);save();draw();$('go').click()};box.append(b)}
+ if(C.some(c=>status(c)==='صفة ناقصة'))box.append(el('p','بعض الإبل صفاتها ناقصة أو غير صحيحة: صحّحها في الجدول.'));
+ o.append(box)}
 const fmt=n=>(n||0).toLocaleString('en');
 const stat=h=>{const s=T.map(t=>h.reduce((a,c)=>a+ +c[t],0));return{s,d:Math.max(...s)-Math.min(...s),tot:s.reduce((a,b)=>a+b),cost:h.reduce((a,c)=>a+(c.market?+c.price||0:0),0)}};
 const label=c=>c.name+(c.owner?' / '+c.owner:'');
