@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مركّب المنقية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#eef0ea;--card:#fff;--ink:#27231b;--mute:#6d675a;--line:#d5d3c6;--accent:#8a4b12;--good:#22704a;--bad:#a8322a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191611;--card:#242018;--ink:#f0e9da;--mute:#aaa08c;--line:#3d372b;--accent:#e0a851;--good:#6fcf9a;--bad:#ff8d80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#191611;--card:#242018;--ink:#f0e9da;--mute:#aaa08c;--line:#3d372b;--accent:#e0a851;--good:#6fcf9a;--bad:#ff8d80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}h1{margin:0;color:var(--accent);font-weight:800}h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}label{font-size:.85rem;color:var(--mute)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+label input,label select{width:100%}button{cursor:pointer}.main{background:var(--accent);color:var(--card);border:0;font-weight:700;width:100%;margin-top:10px;padding:10px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:4px 5px;text-align:center}
+td input{width:4.2em;padding:2px;text-align:center}td input.n{width:8em}.warn{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.good{color:var(--good)}.bad{color:var(--bad)}p{margin:6px 0}
+nav{position:sticky;top:env(safe-area-inset-top,0);display:flex;gap:8px;background:var(--bg);padding:10px 0;z-index:2}nav button{flex:1;font-weight:700}nav button[aria-pressed=true]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+section{box-shadow:0 2px 8px #0000000d}[hidden]{display:none!important}
+#gate{max-width:340px;margin:18vh auto 0;padding:16px;text-align:center}#gate input{width:100%;text-align:center}
+figure{margin:0;cursor:zoom-in;text-align:center}figure svg{width:100%}figure.big{position:fixed;inset:0;z-index:20;background:var(--bg);padding:40px 12px;cursor:zoom-out}.guide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}button{min-height:40px}
+</style>
+</head>
+<body>
+<form id="gate"><h1>مركّب المنقية</h1><label>كود التفعيل<input id="code" autocomplete="off" autocapitalize="characters" dir="ltr" required></label><button class="main">تفعيل</button><p id="gmsg" class="bad" role="alert"></p></form>
+<main hidden>
+<h1>مركّب المنقية</h1>
+<p>ارفع بطاقات الإبل، راجع الأرقام، ثم ركّب. قائمتك تُحفظ في هذا الجهاز فقط.</p>
+<nav><button data-v="herd" aria-pressed="true">تركيب المنقية</button><button data-v="prod" aria-pressed="false">الإنتاج</button></nav>
+<div id="herd">
+<section>
+<h2>الصور والملفات</h2>
+<label>صور أو PDF<input id="files" type="file" accept="image/*,application/pdf" multiple></label>
+<p id="status" role="status"></p>
+<div class="g guide"><figure><figcaption>طريقة تصوير الناقة</figcaption><svg viewBox="0 0 260 205" role="img" aria-label="طريقة تصوير الناقة"><g fill="#b59a72" stroke="#b59a72"><ellipse cx="165" cy="108" rx="62" ry="32"/><ellipse cx="178" cy="82" rx="34" ry="30"/><path fill="none" stroke-width="22" stroke-linecap="round" d="M55 62C70 90 62 135 118 112"/><ellipse cx="42" cy="61" rx="23" ry="13"/><path d="M52 52l8-12 4 15z"/><path fill="none" stroke-width="9" stroke-linecap="round" d="M125 125l-8 62M145 132l6 55M195 130l-8 57M215 120l10 67M226 100l10 35"/></g><circle cx="42" cy="57" r="2.5" fill="#000"/><path d="M21 58L16 33" stroke="currentColor" fill="none"/><circle cx="21" cy="58" r="3" fill="#c0392b"/><text x="16" y="30" text-anchor="middle" font-size="12" fill="currentColor">الأنف</text><path d="M45 48L44 17" stroke="currentColor" fill="none"/><circle cx="45" cy="48" r="3" fill="#c0392b"/><text x="44" y="14" text-anchor="middle" font-size="12" fill="currentColor">الرأس</text><path d="M23 68L16 100" stroke="currentColor" fill="none"/><circle cx="23" cy="68" r="3" fill="#c0392b"/><text x="22" y="112" text-anchor="middle" font-size="12" fill="currentColor">الشفاه</text><path d="M44 56L84 11" stroke="currentColor" fill="none"/><circle cx="44" cy="56" r="3" fill="#c0392b"/><text x="84" y="8" text-anchor="middle" font-size="12" fill="currentColor">الرموش</text><path d="M60 44L126 25" stroke="currentColor" fill="none"/><circle cx="60" cy="44" r="3" fill="#c0392b"/><text x="126" y="22" text-anchor="middle" font-size="12" fill="currentColor">الأذن</text><path d="M178 52L229 25" stroke="currentColor" fill="none"/><circle cx="178" cy="52" r="3" fill="#c0392b"/><text x="229" y="22" text-anchor="middle" font-size="12" fill="currentColor">السنام</text><path d="M68 108L38 138" stroke="currentColor" fill="none"/><circle cx="68" cy="108" r="3" fill="#c0392b"/><text x="38" y="150" text-anchor="middle" font-size="12" fill="currentColor">الرقبة</text></svg></figure><figure><figcaption>طريقة تصوير الفحل</figcaption><svg viewBox="0 0 260 205" role="img" aria-label="طريقة تصوير الفحل"><g fill="#b59a72" stroke="#b59a72"><ellipse cx="165" cy="108" rx="62" ry="32"/><ellipse cx="178" cy="82" rx="34" ry="30"/><path fill="none" stroke-width="30" stroke-linecap="round" d="M55 62C70 90 62 135 118 112"/><ellipse cx="42" cy="61" rx="23" ry="13"/><path d="M52 52l8-12 4 15z"/><path fill="none" stroke-width="9" stroke-linecap="round" d="M125 125l-8 62M145 132l6 55M195 130l-8 57M215 120l10 67M226 100l10 35"/></g><circle cx="42" cy="57" r="2.5" fill="#000"/><path d="M21 58L16 33" stroke="currentColor" fill="none"/><circle cx="21" cy="58" r="3" fill="#c0392b"/><text x="16" y="30" text-anchor="middle" font-size="12" fill="currentColor">الأنف</text><path d="M45 48L44 17" stroke="currentColor" fill="none"/><circle cx="45" cy="48" r="3" fill="#c0392b"/><text x="44" y="14" text-anchor="middle" font-size="12" fill="currentColor">الرأس</text><path d="M23 68L16 100" stroke="currentColor" fill="none"/><circle cx="23" cy="68" r="3" fill="#c0392b"/><text x="22" y="112" text-anchor="middle" font-size="12" fill="currentColor">الشفاه</text><path d="M44 56L84 11" stroke="currentColor" fill="none"/><circle cx="44" cy="56" r="3" fill="#c0392b"/><text x="84" y="8" text-anchor="middle" font-size="12" fill="currentColor">الرموش</text><path d="M60 44L126 25" stroke="currentColor" fill="none"/><circle cx="60" cy="44" r="3" fill="#c0392b"/><text x="126" y="22" text-anchor="middle" font-size="12" fill="currentColor">الأذن</text><path d="M178 52L229 25" stroke="currentColor" fill="none"/><circle cx="178" cy="52" r="3" fill="#c0392b"/><text x="229" y="22" text-anchor="middle" font-size="12" fill="currentColor">السنام</text><path d="M68 108L38 138" stroke="currentColor" fill="none"/><circle cx="68" cy="108" r="3" fill="#c0392b"/><text x="38" y="150" text-anchor="middle" font-size="12" fill="currentColor">الرقبة</text></svg></figure></div>
+<p>صوّر الحيوان من الجانب وبوضوح. الرسم إرشادي فقط، والأرقام تُقرأ من <b>بطاقة النقاط</b> في اللعبة.</p>
+</section>
+<section>
+<h2>شروط البطولة</h2>
+<div class="g">
+<label>ماذا تريد؟<select id="goal"><option value="min">أقل فرق ممكن ثم أعلى نقاط</option><option value="exact">فرق محدد بالضبط</option><option value="upto">أعلى نقاط بشرط ألا يتجاوز الفرق</option></select></label>
+<label>الفرق المطلوب<input id="diff" type="number" min="0" value="0"></label>
+<label>مدة البحث<select id="time"><option value="8000">عادي</option><option value="25000">دقيق (أبطأ)</option></select></label>
+<label>الجنس<select id="sex"><option value="">الكل</option><option selected>أنثى</option><option>ذكر</option></select></label>
+<label>أقل مجموع للناقة<input id="min" type="number" value="3035"></label>
+<label>أعلى مجموع للناقة<input id="max" type="number" value="3050"></label>
+<label>عدد المنقية<input id="size" type="number" value="13" min="2"></label>
+<label>أقصى تباعد مكتوب على البطاقة<input id="gap" type="number" placeholder="بدون حد"></label>
+<label>نياق السوق<select id="market"><option value="0">لا تدخل</option><option value="1">تدخل</option></select></label>
+</div>
+<button class="main" id="go">ركّب أفضل منقية</button>
+<button class="main" id="adv">مستشار الشراء (يحقق الفرق المطلوب بأقل شراء)</button>
+</section>
+<section id="out" hidden></section>
+<section><h2>حاسبة المواصفات</h2><div class="g"><label>مجموع المنقية المستهدف<input id="st" type="number" placeholder="39627"></label><label>الفرق المستهدف<input id="sd" type="number" value="0" min="0"></label><label>عدد الإبل<input id="sn" type="number" value="13" min="2"></label><label>مجموع الناقة الناقصة<input id="sc" type="number" placeholder="3048"></label></div>
+<button class="main" id="calc">احسب المطلوب</button><button class="main" id="miss">مواصفات الناقة الناقصة من نياقي</button><div id="sout" role="status"></div></section>
+<section><h2>النسخ الاحتياطي الكامل</h2><p><button id="bk">إنشاء نسخة</button></p><label>استعادة نسخة<input id="rst" type="file" accept=".json,application/json"></label><p id="bmsg" role="status"></p><p id="bhow" hidden><button id="bmerge">دمج</button> <button id="brep">استبدال (يحذف الحالي)</button></p></section>
+<section><h2>ملف الإبل</h2><p><button id="xj">تصدير JSON</button> <button id="xc">تصدير CSV</button></p><label>استيراد JSON<input id="imp" type="file" accept=".json,application/json"></label><p id="imsg" role="status"></p><p id="how" hidden><button id="merge">دمج</button> <button id="replace">استبدال الكل</button> <button id="cancel">إلغاء</button></p></section>
+<section>
+<h2>الإبل <span id="count"></span></h2>
+<p><button id="add">إضافة يدوياً</button> <button id="clear">مسح الكل</button></p>
+<div class="scroll"><table id="tbl"></table></div>
+</section>
+</div>
+<div id="prod" hidden>
+<section><h2>١. ملف الفحول</h2><label>صور أو PDF<input id="fm" type="file" accept="image/*,application/pdf" multiple></label><p id="sm" role="status"></p><div class="scroll"><table id="tm"></table></div></section>
+<section><h2>٢. ملف النياق</h2><label>صور أو PDF<input id="ff" type="file" accept="image/*,application/pdf" multiple></label><p id="sf" role="status"></p><div class="scroll"><table id="tf"></table></div></section>
+<section><h2>٣. كيف تبي الإنتاج؟</h2><div class="g">
+<label>الهدف<select id="pg"><option value="gap">أقل تباعد ثم أعلى نقاط</option><option value="target">رقم إنتاج محدد بأقل تباعد</option><option value="pts">أعلى نقاط مع أي تباعد</option><option value="upto">أعلى نقاط بتباعد لا يتجاوز</option></select></label>
+<label>رقم الإنتاج المطلوب<input id="pt" type="number" inputmode="numeric" placeholder="مثال 3045"></label>
+<label>حد التباعد<input id="px" type="number" min="0" value="2"></label></div>
+<button class="main" id="pgo">رشّح أفضل فحل لكل ناقة</button></section>
+<section id="pout" hidden></section>
+<section><h2>تقارير الإنتاج الفعلية</h2><p>اكتب ٧ أرقام بالترتيب: أنف رأس رموش أذن سنام شفاه رقبة.</p>
+<div class="g"><label>الأب<input id="ra" inputmode="decimal" list="lm"></label><label>الأم<input id="rb" list="lf"></label><label>المولود<input id="rc"></label><label>جنس المولود<select id="rs"><option value="">غير معروف</option><option>أنثى</option><option>ذكر</option></select></label><label>أو اقرأ المولود من بطاقته<input id="rimg" type="file" accept="image/*"></label></div>
+<datalist id="lm"></datalist><datalist id="lf"></datalist>
+<button class="main" id="radd">أضف التقرير</button><p id="rmsg" role="status"></p><p id="rstat"></p><div class="scroll"><table id="rt"></table></div></section>
+</div>
+</main>
+<script type="module">
+import * as pdfjsLib from "./vendor/pdf.min.mjs";
+pdfjsLib.GlobalWorkerOptions.workerSrc="./vendor/pdf.worker.min.mjs";
+const $=id=>document.getElementById(id),T=['nose','head','lashes','ear','hump','lips','neck'],AR=['أنف','رأس','رموش','أذن','سنام','شفاه','رقبة'];
+let C=[],busy=false;
+let full=false;
+const save=()=>{try{localStorage.setItem('manqiya',JSON.stringify(C.map(({thumb,...c})=>c)));full=false}catch(e){full=true;$('status').textContent='تعذر الحفظ في المتصفح. صدّر ملف الإبل.'}};
+try{C=JSON.parse(localStorage.getItem('manqiya'))||[]}catch(e){}
+const sum=c=>T.reduce((a,t)=>a+(+c[t]||0),0);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const W=new Worker('worker.js'),wait=new Map();let nid=0;
+W.onmessage=({data:m})=>{const p=wait.get(m.id);wait.delete(m.id);m.error?p[1](new Error(m.error)):p[0](m.r)};
+const ask=msg=>new Promise((a,b)=>{wait.set(++nid,[a,b]);W.postMessage({...msg,id:nid})});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+
+const spread=a=>Math.max(...a)-Math.min(...a);
+const lists={m:[],f:[]},reading={};let reports=[];
+try{const p=JSON.parse(localStorage.getItem('manqiya-prod'));if(p){lists.m=p.m||[];lists.f=p.f||[];reports=p.r||[]}}catch(e){}
+const keepProd=()=>{try{localStorage.setItem('manqiya-prod',JSON.stringify({m:lists.m,f:lists.f,r:reports}))}catch(e){}};
+const crop=(cv,b)=>{if(!b)return'';const c=el('canvas');c.width=b[2];c.height=b[3];c.getContext('2d').drawImage(cv,...b,0,0,b[2],b[3]);return c.toDataURL('image/jpeg',.8)};
+const names=(cell,c)=>{for(const src of [c.nameImg,c.ownerImg])if(src){const i=el('img');i.src=src;i.alt='اسم الناقة أو المالك من البطاقة';i.style.cssText='display:block;width:170px';cell.append(i)}};
+function side(k){
+ keepProd();
+ const t=$('t'+k);t.textContent='';if(!lists[k].length)return;
+ const h=t.insertRow();['الاسم',...AR,'المجموع','التباعد',''].forEach(x=>h.append(el('th',x)));
+ lists[k].forEach((c,i)=>{const r=t.insertRow();if(c.total&&c.total!==sum(c))r.className='warn';
+  ['name',...T].forEach(key=>{const e=el('input',null,key==='name'?'n':'');e.value=c[key];e.setAttribute('aria-label',key);e.onchange=()=>{c[key]=key==='name'?e.value:+e.value;side(k)};r.insertCell().append(e);if(key==='name'){names(r.lastChild,c);if(c.market)r.lastChild.append(el('div','سوق: '+(c.price?c.price.toLocaleString('en'):'السعر غير مقروء')))}});
+  r.insertCell().textContent=sum(c)+(c.total?'':' ؟');r.insertCell().textContent=spread(T.map(x=>c[x]));
+  const d=el('button','حذف');d.onclick=()=>{lists[k].splice(i,1);side(k)};r.insertCell().append(d)});
+}
+for(const k of ['m','f'])$('f'+k).onchange=async e=>{
+ const files=[...e.target.files];e.target.value='';if(reading[k])return;reading[k]=true;
+ const st=$('s'+k),fail=[];
+ for(const f of files){try{let n=0;for await(const cv of pages(f)){n++;st.textContent='أقرأ '+f.name+' صفحة '+n;
+   const o=await ask({type:'read',img:cv.getContext('2d').getImageData(0,0,cv.width,cv.height)});
+   if(!o){fail.push(f.name+' ('+n+')');continue}
+   if(o.weak)fail.push(f.name+' (قراءة غير مؤكدة، راجع أرقامها)');
+   const c={name:f.name.replace(/\.\w+$/,'')+' '+n,total:o.total,market:o.market,price:o.price,nameImg:crop(cv,o.title),ownerImg:crop(cv,o.owner)};T.forEach((t,i)=>c[t]=o.values[i]);lists[k].push(c);side(k)}}catch(err){fail.push(f.name)}}
+ reading[k]=false;st.textContent='العدد '+lists[k].length+(fail.length?'. تعذرت قراءة: '+fail.join('، '):'');
+};
+$('pgo').onclick=()=>{
+ const o=$('pout');o.hidden=false;o.textContent='';
+ const ok=c=>(!c.total||c.total===sum(c))&&T.every(t=>c[t]>0),M=lists.m.filter(ok),F=lists.f.filter(ok);
+ if(!M.length||!F.length){o.append(el('p','ارفع فحلاً واحداً وناقة واحدة على الأقل، بأرقام صحيحة.','bad'));return}
+ const goal=$('pg').value,X=+$('px').value;
+ if(goal==='target'){targetPairs(o,M,F,+$('pt').value);return}
+ const rows=F.map(f=>{
+  let all=M.map(m=>{const avg=predict(m,f);return{f,m,avg,tot:+avg.reduce((a,b)=>a+b).toFixed(1),gap:+spread(avg).toFixed(1),hi:T.reduce((a,t)=>a+Math.max(m[t],f[t]),0)}});
+  if(goal==='upto')all=all.filter(p=>p.gap<=X);
+  all.sort((a,b)=>goal==='gap'?a.gap-b.gap||b.tot-a.tot:b.tot-a.tot||b.hi-a.hi||a.gap-b.gap);
+  return all[0]||{f};
+ }).sort((a,b)=>!a.m-!b.m||(goal==='gap'?a.gap-b.gap||b.tot-a.tot:b.tot-a.tot));
+ const w=el('div',null,'scroll'),t=el('table');w.append(t);
+ const row=a=>{const r=t.insertRow();a.forEach(x=>r.insertCell().textContent=x)};
+ row(['الناقة','أفضل فحل','النقاط المتوقعة','التباعد المتوقع',...AR]);
+ rows.forEach(p=>row(p.m?[p.f.name,p.m.name,p.tot,p.gap,...p.avg]:[p.f.name,'لا يوجد ضمن الحد']));
+ rows.forEach((p,i)=>{names(t.rows[i+1].cells[0],p.f);if(p.m)names(t.rows[i+1].cells[1],p.m)});
+ const used=new Set(rows.flatMap(p=>p.m?[p.f,p.m]:[]));
+ const cost=[...used].reduce((a,c)=>a+(c.market?c.price||0:0),0);
+ o.append(el('h2','ترشيحات التزاوج'),w,el('p','تكلفة شراء نياق وفحول السوق المرشحة: '+cost.toLocaleString('en')),el('p','تقديري: المتوقع هو متوسط الأب والأم لكل صفة. المولود الفعلي قد يزيد أو ينقص.'));
+};
+function targetPairs(o,M,F,want){
+ if(!(want>0)){o.append(el('p','اكتب رقم الإنتاج المطلوب أولاً.','bad'));return}
+ const all=F.flatMap(f=>M.map(m=>{const avg=predict(m,f),tot=+avg.reduce((a,b)=>a+b).toFixed(1);return{f,m,avg,tot,gap:+spread(avg).toFixed(1),off:Math.abs(tot-want)}}));
+ all.sort((a,b)=>(a.off>.5)-(b.off>.5)||(a.off>.5?a.off-b.off:0)||a.gap-b.gap||a.off-b.off);
+ const top=all.slice(0,10),w=el('div',null,'scroll'),t=el('table');w.append(t);
+ const row=a=>{const r=t.insertRow();a.forEach(x=>r.insertCell().textContent=x);return r};
+ row(['الناقة','الفحل','المتوقع','الفرق عن طلبك','التباعد المتوقع',...AR]);
+ for(const p of top){const r=row([p.f.name,p.m.name,p.tot,p.tot-want,p.gap,...p.avg]);names(r.cells[0],p.f);names(r.cells[1],p.m)}
+ const hits=all.filter(p=>p.off<=.5).length;
+ o.append(el('h2','خيارات الإنتاج للرقم '+want),el('p',hits?'تزاوجات متوقعها يوافق الرقم: '+hits+'، مرتبة بأقل تباعد.':'لا يوجد تزاوج متوقعه يوافق الرقم. هذه الأقرب.',hits?'good':'bad'),w,el('p','تقديري: المتوقع متوسط الأب والأم، والمولود الفعلي قد يختلف.'));
+}
+$('pt').oninput=()=>$('pg').value='target';
+$('px').oninput=()=>$('pg').value='upto';
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{for(const x of document.querySelectorAll('nav button')){x.setAttribute('aria-pressed',x===b);$(x.dataset.v).hidden=x!==b}};
+
+
+
+const status=c=>{
+ if(T.some(t=>!(c[t]>=300&&c[t]<=500)))return'صفة ناقصة';
+ if(c.total&&+c.total!==sum(c))return'المجموع غير مطابق';
+ if((!c.total||c.unsure)&&!c.ok)return'تحتاج مراجعة';
+ if(c.market&&!(c.price>0))return'أدخل السعر';
+ return'جاهزة';
+};
+const download=(name,text,type)=>{const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('xj').onclick=()=>download('ملف-الإبل.json',JSON.stringify({app:'manqiya',v:1,camels:C.map(({thumb,...c})=>c)}),'application/json');
+$('xc').onclick=()=>{const q=v=>{let x=String(v??'');if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
+ download('ملف-الإبل.csv','\ufeff'+[['الاسم','الراعي',...AR,'المجموع','السوق','السعر'],...C.map(c=>[c.name,c.owner,...T.map(t=>c[t]),sum(c),c.market?'نعم':'لا',c.price||''])].map(a=>a.map(q).join(',')).join('\n'),'text/csv')};
+let pending=null;
+$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text());
+  const img=v=>!v||/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(v);
+  if(j.app!=='manqiya'||!Array.isArray(j.camels)||!j.camels.every(c=>c&&T.every(t=>c[t]===undefined||Number.isFinite(c[t]))&&img(c.nameImg)&&img(c.ownerImg)))throw 0;
+  pending=j.camels;$('imsg').textContent='الملف سليم وفيه '+pending.length+'. عندك الآن '+C.length+'.';$('how').hidden=false;
+ }catch(err){$('imsg').textContent='الملف غير صالح، ولم يتغير شيء.';$('how').hidden=true}};
+const take=merge=>{const key=c=>JSON.stringify([c.name,c.owner,c.price||0,...T.map(t=>c[t])]);
+ const have=new Set(C.map(key));C=merge?[...C,...pending.filter(c=>!have.has(key(c)))]:pending;
+ $('how').hidden=true;$('imsg').textContent='تم. العدد '+C.length;save();draw()};
+$('merge').onclick=()=>take(true);$('replace').onclick=()=>take(false);$('cancel').onclick=()=>{$('how').hidden=true;$('imsg').textContent=''};
+document.addEventListener('change',e=>{if(e.target.closest('#tbl'))draw(),save()});
+for(const f of document.querySelectorAll('figure'))f.onclick=()=>f.classList.toggle('big');
+
+const nums=x=>{const a=String(x).trim().split(/[^\d.]+/).map(Number);return a.length===7&&a.every(n=>n>=300&&n<=600)?a:null};
+const deltas=()=>reports.map(r=>r.c.map((v,j)=>v-(r.a[j]+r.b[j])/2));
+// تعديل متحفظ: انحياز كل صفة يُخفف بقوة حتى تكثر التقارير
+function predict(m,f){const D=deltas(),n=D.length;return T.map((t,j)=>+((m[t]+f[t])/2+(n?D.reduce((a,d)=>a+d[j],0)/(n+20):0)).toFixed(2))}
+function report(){keepProd();
+ const D=deltas().flat().sort((a,b)=>a-b),n=reports.length,t=$('rt');t.textContent='';
+ const q=p=>D[Math.round(p*(D.length-1))];
+ $('rstat').textContent=n?'التقارير: '+n+'. متوسط خطأ تقدير "متوسط الوالدين": '+(D.reduce((a,d)=>a+Math.abs(d),0)/D.length).toFixed(2)+' نقطة للصفة. 80٪ من الصفات الفعلية بين '+q(.1)+' و+'+q(.9)+' عن المتوسط. الثقة: '+(n<10?'غير كافية':n<30?'ضعيفة':'متوسطة')+'.':'لا توجد تقارير. التقدير نظري: متوسط الأب والأم.';
+ reports.forEach((r,i)=>{const row=t.insertRow();[r.a.join(' '),r.b.join(' '),r.c.join(' ')+' = '+r.c.reduce((a,b)=>a+b),'تباعد '+spread(r.c),r.s].forEach(x=>row.insertCell().textContent=x);const d=el('button','حذف');d.onclick=()=>{reports.splice(i,1);report()};row.insertCell().append(d)});
+ for(const k of ['m','f']){$('l'+k).textContent='';for(const c of lists[k]){const o=el('option',c.name);o.value=T.map(x=>c[x]).join(' ');$('l'+k).append(o)}}
+}
+$('radd').onclick=()=>{const a=nums($('ra').value),b=nums($('rb').value),c=nums($('rc').value);if(!a||!b||!c){$('rmsg').textContent='كل خانة تحتاج ٧ أرقام صحيحة.';return}reports.push({a,b,c,s:$('rs').value});$('rc').value='';$('rmsg').textContent='أضيف.';report()};
+$('ra').onfocus=$('rb').onfocus=report;
+$('rimg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;for await(const cv of pages(f)){const o=await ask({type:'read',img:cv.getContext('2d').getImageData(0,0,cv.width,cv.height)});if(o){$('rc').value=o.values.join(' ');$('rmsg').textContent=o.weak?'راجع الأرقام، القراءة غير مؤكدة.':'تأكد من الأرقام ثم أضف.'}else $('rmsg').textContent='تعذرت القراءة، اكتبها يدوياً.'}};
+$('calc').onclick=()=>{const tot=+$('st').value,D=Math.max(0,+$('sd').value||0),n=+$('sn').value,o=$('sout');o.textContent='';
+ if(!(tot>0&&n>1)){o.textContent='اكتب المجموع والعدد.';return}
+ const lo=Math.ceil((tot-6*D)/7),hi=Math.floor((tot+6*D)/7);
+ if(lo>hi){o.append(el('p','غير ممكن: بفرق 0 لازم يقبل المجموع القسمة على 7. أقرب رقمين: '+7*Math.floor(tot/7)+' و'+7*Math.ceil(tot/7),'bad'));return}
+ o.append(el('p','ممكن حسابياً. مجموع كل صفة حول '+(tot/7).toFixed(1)+' ويختلف بين الصفات بحد '+D+'.','good'),el('p','متوسط الصفة للناقة '+(tot/7/n).toFixed(2)+'، ومتوسط مجموع الناقة '+(tot/n).toFixed(1)+'. هذا لا يضمن وجود إبل تحققه.'))};
+$('miss').onclick=async()=>{const n=+$('sn').value,D=Math.max(0,+$('sd').value||0),want=+$('sc').value,o=$('sout');
+ const own=C.filter(c=>c.mode!=2&&!c.market&&(c.sex||'أنثى')==='أنثى'&&status(c)==='جاهزة');
+ if(own.length<n-1||n<3||!(want>0)){o.textContent='اكتب مجموع الناقة، وتحتاج على الأقل '+(n-1)+' ناقة جاهزة.';return}
+ o.textContent='أحسب…';const r=await ask({type:'solve',args:[own,n-1,8000,'min',0]}),s=r.s;o.textContent='';
+ let found=null;for(let L=Math.min(...s)+250;L<=Math.max(...s)+650&&!found;L++){const a=s.map(x=>L-x),b=a.map(x=>x+D),A=a.reduce((p,q)=>p+q),B=A+7*D;if(want>=A&&want<=B&&a.every(x=>x>=300)&&b.every(x=>x<=600))found={a,b}}
+ if(!found){o.append(el('p','غير ممكن بهذا المجموع مع أفضل '+(n-1)+' وجدتها. جرّب مجموعاً آخر أو فرقاً أكبر.','bad'));return}
+ o.append(el('p','تُضاف إلى: '+r.ids.map(i=>own[i].name).join('، ')));
+ T.forEach((t,j)=>o.append(el('div',AR[j]+': '+(D?found.a[j]+' إلى '+found.b[j]:found.a[j]))));
+ o.append(el('p','مجموعها '+want+'، والفرق بعد إضافتها لا يتجاوز '+D+'.'+(D?' اختر القيم بحيث يكون مجموعها '+want+'.':''),'good'))};
+const full_=()=>({app:'manqiya-backup',v:1,camels:C.map(({thumb,...c})=>c),m:lists.m,f:lists.f,r:reports});
+$('bk').onclick=()=>download('نسخة-المنقية.json',JSON.stringify(full_()),'application/json');
+let bak=null;
+$('rst').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const j=JSON.parse(await f.text()),num=c=>c&&T.every(t=>c[t]===undefined||Number.isFinite(c[t]))&&[c.nameImg,c.ownerImg].every(v=>!v||/^data:image\/jpeg;base64,[\w+\/=]+$/.test(v));
+  if(j.app!=='manqiya-backup'||![j.camels,j.m,j.f].every(a=>Array.isArray(a)&&a.every(num))||!j.r.every(r=>[r.a,r.b,r.c].every(a=>nums(a.join(' ')))))throw 0;
+  bak=j;$('bmsg').textContent='نسخة سليمة: '+j.camels.length+' إبل، '+j.r.length+' تقارير.';$('bhow').hidden=false}catch(err){$('bmsg').textContent='ملف غير صالح، ولم يتغير شيء.';$('bhow').hidden=true}};
+const restore=merge=>{const join=(a,b)=>merge?[...new Map([...a,...b].map(x=>[JSON.stringify(x),x])).values()]:b;
+ C=join(C,bak.camels);lists.m=join(lists.m,bak.m);lists.f=join(lists.f,bak.f);reports=join(reports,bak.r);
+ save();draw();side('m');side('f');report();$('bhow').hidden=true;$('bmsg').textContent='تمت الاستعادة.'};
+$('bmerge').onclick=()=>restore(true);$('brep').onclick=()=>restore(false);
+side('m');side('f');report();
+
+function draw(){
+ const t=$('tbl');t.textContent='';$('count').textContent='('+C.length+')';
+ const h=t.insertRow();['البطاقة','الاسم',...AR,'المجموع','الجنس','التباعد','سوق','السعر','الاستخدام','القراءة','الراعي',''].forEach(x=>h.append(el('th',x)));
+ C.forEach((c,i)=>{
+  c.gap=spread(T.map(k=>+c[k]||0));
+  const r=t.insertRow();if(c.total&&+c.total!==sum(c))r.className='warn';
+  const inp=(k,cls)=>{const e=el('input',null,cls);e.value=c[k]??'';e.setAttribute('aria-label',k);e.onchange=()=>{c[k]=k==='name'?e.value:+e.value;save();draw()};r.insertCell().append(e)};
+  const pic=r.insertCell();if(c.thumb){const im=el('img');im.src=c.thumb;im.alt='البطاقة';im.width=34;im.onclick=()=>im.width=im.width>34?34:260;pic.append(im)}
+  inp('name','n');names(r.lastChild,c);T.forEach(k=>inp(k));r.insertCell().textContent=sum(c)+(c.total?'':' ؟');
+  const g=el('select');['أنثى','ذكر'].forEach(x=>g.add(new Option(x,x)));g.value=c.sex||'أنثى';g.onchange=()=>c.sex=g.value;r.insertCell().append(g);r.insertCell().textContent=c.gap;
+  const m=el('input');m.type='checkbox';m.checked=!!c.market;m.onchange=()=>{c.market=m.checked;save()};r.insertCell().append(m);inp('price');
+  const s=el('select');['عادية','ثابتة','مستبعدة'].forEach((x,v)=>s.add(new Option(x,v)));s.value=c.mode||0;s.onchange=()=>{c.mode=+s.value;save()};r.insertCell().append(s);
+  const st=status(c),cell=r.insertCell();cell.textContent=st;cell.className=st==='جاهزة'?'good':'bad';
+  if(st==='تحتاج مراجعة'){const b=el('button','اعتماد');b.onclick=()=>{c.ok=true;c.unsure=false;save();draw()};cell.append(b)}
+  inp('owner','n');r.lastChild.firstChild.onchange=e=>{c.owner=e.target.value;save()};
+  if(c.market){const b=el('button','سجّل الشراء');b.onclick=()=>{c.market=false;c.paid=c.price;c.price=0;save();draw()};r.insertCell().append(b)}
+  const d=el('button','حذف');d.onclick=()=>{C.splice(i,1);save();draw()};r.insertCell().append(d);
+ });
+}
+
+async function* pages(f){
+ const canvas=(w,h)=>{const c=el('canvas');c.width=Math.round(w);c.height=Math.round(h);return c};
+ if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+  const task=pdfjsLib.getDocument({data:await f.arrayBuffer()}),doc=await task.promise;
+  try{for(let n=1;n<=doc.numPages;n++){const p=await doc.getPage(n),v=p.getViewport({scale:1}),vp=p.getViewport({scale:1400/Math.max(v.width,v.height)}),cv=canvas(vp.width,vp.height);await p.render({canvasContext:cv.getContext('2d'),canvas:cv,viewport:vp}).promise;p.cleanup();yield cv}}finally{await task.destroy()}
+ }else{
+  const b=await createImageBitmap(f),k=Math.min(1,1400/Math.max(b.width,b.height)),cv=canvas(b.width*k,b.height*k);cv.getContext('2d').drawImage(b,0,0,cv.width,cv.height);b.close();yield cv;
+ }
+}
+$('files').onchange=async e=>{
+ const list=[...e.target.files];e.target.value='';if(busy){$('status').textContent='انتظر حتى تنتهي القراءة الحالية.';return}
+ busy=true;let ok=0;const fail=[];
+ for(const f of list){
+  try{
+   let n=0;
+   for await(const cv of pages(f)){
+    n++;$('status').textContent='أقرأ '+f.name+' صفحة '+n+'، تمت '+ok;
+    const o=await ask({type:'read',img:cv.getContext('2d').getImageData(0,0,cv.width,cv.height)});
+    if(!o){fail.push(f.name+' ('+n+')');continue}
+    const t=el('canvas');t.width=260;t.height=Math.round(260*cv.height/cv.width);t.getContext('2d').drawImage(cv,0,0,t.width,t.height);
+    const c={name:'غير واضح ('+f.name.replace(/\.\w+$/,'')+' '+n+')',owner:'',unsure:o.unsure||o.weak,sex:o.male?'ذكر':'أنثى',total:o.total,market:o.market,price:o.price,nameImg:crop(cv,o.title),ownerImg:crop(cv,o.owner),thumb:t.toDataURL('image/jpeg',.7)};
+    T.forEach((k,i)=>c[k]=o.values[i]);C.push(c);ok++;save();draw();
+   }
+  }catch(err){fail.push(f.name+' (تعذر فتحه)')}
+ }
+ busy=false;$('status').textContent='أُضيفت '+ok+(full?' (غير محفوظة)':'')+(fail.length?'. تعذرت قراءة: '+fail.join('، ')+'. أضفها يدوياً.':'.')+' راجع الأسماء، وتأكد من نياق السوق وأسعارها. علامة ؟ تعني أن المجموع لم يُتحقق منه.';
+};
+
+$('go').onclick=()=>{
+ const o=$('out');o.hidden=false;o.textContent='أحسب…';
+ setTimeout(async()=>{
+  const sex=$('sex').value,gap=$('gap').value,k=+$('size').value;
+  const norm=x=>String(x||'').replace(/[أإ]/g,'ا').trim();
+  const bad=C.filter(c=>c.mode!=2&&status(c)!=='جاهزة');
+  const pool=C.filter(c=>c.mode!=2&&!bad.includes(c)&&(!sex||!c.sex||norm(c.sex)===norm(sex))&&sum(c)>=+$('min').value&&sum(c)<=+$('max').value&&(gap===''||+(c.gap||0)<=+gap)&&($('market').value==='1'||!c.market));
+  o.textContent='';
+  const lost=C.filter(c=>c.mode==1&&!pool.includes(c));
+  if(lost.length){o.append(el('p','ناقة ثابتة لا تطابق الشروط: '+lost.map(c=>c.name).join('، '),'bad'));return}
+  const goal=$('goal').value,X=Math.max(0,+$('diff').value||0);
+  $('go').disabled=true;o.append(el('p','أحسب…'));
+  let r=null;try{r=k>1&&await ask({type:'solve',args:[pool,k,+$('time').value,goal,X]})}finally{$('go').disabled=false}
+  o.textContent='';
+  if(bad.length)o.append(el('p','استبعدت '+bad.length+' تحتاج مراجعة قبل دخولها الحساب. شف عمود القراءة.','bad'));
+  if(!r){o.append(el('p','لا تكفي الإبل المطابقة ('+pool.length+') أو أن الثابتة أكثر من العدد.','bad'));return}
+  o.append(el('h2','أفضل ما وجدته: الفرق '+r.d+'، المجموع '+r.tot.toLocaleString('en'),r.p?'bad':'good'));
+  if(r.p&&goal!=='min')o.append(el('p','لم أجد تركيبة تحقق الفرق المطلوب، وهذه الأقرب.','bad'));
+  const use=el('button','استبعد هذه وركّب منقية ثانية');use.onclick=()=>{r.ids.forEach(i=>pool[i].mode=2);save();draw();$('go').click()};
+  const w=el('div',null,'scroll'),t=el('table');w.append(t);o.append(w);
+  const row=a=>{const tr=t.insertRow();a.forEach(x=>tr.insertCell().textContent=x)};
+  row(['الاسم',...AR,'المجموع','التباعد','السعر']);let cost=0;
+  r.ids.forEach(i=>{const c=pool[i],pr=c.market?+c.price||0:0;cost+=pr;row([c.name,...T.map(x=>c[x]),sum(c),c.gap??'',c.market?(pr?pr.toLocaleString('en'):'سوق، السعر غير مقروء'):'ملكك']);names(t.rows[t.rows.length-1].cells[0],c)});
+  row(['مجموع الصفة',...r.s,r.tot,'','']);
+  o.append(el('p','تكلفة الشراء: '+cost.toLocaleString('en')),el('p',r.exact?'بحث شامل: هذه أفضل نتيجة للشروط.':'بحث تقريبي ثابت النتائج، وقد توجد تركيبة أفضل.'),use);
+  extras(o,t,r.ids.map(i=>pool[i]),pool);
+ },50);
+};
+const fmt=n=>(n||0).toLocaleString('en');
+const stat=h=>{const s=T.map(t=>h.reduce((a,c)=>a+ +c[t],0));return{s,d:Math.max(...s)-Math.min(...s),tot:s.reduce((a,b)=>a+b),cost:h.reduce((a,c)=>a+(c.market?+c.price||0:0),0)}};
+const label=c=>c.name+(c.owner?' / '+c.owner:'');
+function extras(o,t,herd,pool){
+ const box=el('div'),card=el('button','إنشاء بطاقة المنقية');card.onclick=()=>makeCard(herd,box);
+ herd.forEach((c,i)=>{const b=el('button','إيجاد بديل');b.onclick=()=>{
+  const old=stat(herd),opts=pool.filter(x=>!herd.includes(x)).map(x=>({x,...stat(herd.map(h=>h===c?x:h))})).sort((a,b)=>a.d-b.d||b.tot-a.tot||a.cost-b.cost).slice(0,3);
+  box.textContent='';box.append(el('h2','بدائل '+label(c)));
+  if(!opts.length)box.append(el('p','لا يوجد بديل مطابق للشروط.','bad'));
+  for(const q of opts){const p=el('p',label(q.x)+(q.x.market?' (سوق '+fmt(q.x.price)+')':'')+': الفرق '+old.d+' ← '+q.d+'، المجموع '+fmt(q.tot)+' ('+(q.tot-old.tot>=0?'+':'')+(q.tot-old.tot)+')، التكلفة '+fmt(q.cost));names(p,q.x);box.append(p)}
+  if(opts.length&&opts[0].d>old.d)box.append(el('p','تبديل ناقة واحدة لا يحافظ على الفرق. استبعدها من الجدول وأعد التركيب.'));
+  const sel=el('select'),res=el('p'),rest=pool.filter(x=>!herd.includes(x));sel.add(new Option('أو اختر البديل بنفسك',''));rest.forEach((x,n)=>sel.add(new Option(label(x),n)));
+  sel.onchange=()=>{const x=rest[sel.value];if(!x)return;const q=stat(herd.map(h=>h===c?x:h));res.textContent='الفرق '+old.d+' ← '+q.d+'، المجموع '+fmt(old.tot)+' ← '+fmt(q.tot)+'، التكلفة '+fmt(old.cost)+' ← '+fmt(q.cost)};box.append(sel,res);
+  box.scrollIntoView({behavior:'smooth'})};t.rows[i+1].insertCell().append(b)});
+ o.append(card,box);
+}
+async function makeCard(herd,box){
+ const pics=await Promise.all(herd.map(c=>Promise.all([c.nameImg,c.ownerImg].map(src=>{if(!src||!c.name.startsWith('غير واضح'))return null;const i=new Image();i.src=src;return i.decode().then(()=>i,()=>null)}))));
+ const q=stat(herd),cv=el('canvas'),W=1080,H=330+herd.length*92;cv.width=W;cv.height=H;
+ const g=cv.getContext('2d');g.direction='rtl';g.fillStyle='#191611';g.fillRect(0,0,W,H);g.textAlign='center';
+ const text=(x,px,py,size,color,max)=>{g.font='700 '+size+'px Tajawal,Tahoma,sans-serif';g.fillStyle=color;g.fillText(x,px,py,max)};
+ text('مركّب المنقية',W/2,70,52,'#e0a851');
+ text('عدد الإبل '+herd.length+'  •  المجموع '+fmt(q.tot)+'  •  الفرق '+q.d,W/2,130,32,'#f0e9da');
+ if(q.cost)text('تكلفة الشراء '+fmt(q.cost),W/2,175,28,'#6fcf9a');
+ herd.forEach((c,i)=>{const y=220+i*92;g.fillStyle='#242018';g.fillRect(30,y-30,W-60,82);
+  g.textAlign='right';let x=W-45;
+  for(const p of pics[i])if(p){const w=Math.min(340,p.width*38/p.height);x-=w;g.drawImage(p,x,y-28,w,38);x-=8}
+  if(x===W-45)text(label(c),W-50,y+4,28,'#f0e9da',720);g.textAlign='left';text('المجموع '+T.reduce((a,t)=>a+ +c[t],0),190+0,y+4,28,'#e0a851');g.textAlign='center';
+  T.forEach((t,j)=>text(AR[j]+' '+c[t],W-110-j*143,y+40,23,'#aaa08c',135))});
+ text('مجموع كل صفة: '+q.s.map((x,j)=>AR[j]+' '+x).join('  '),W/2,H-40,24,'#e0a851',W-60);
+ cv.toBlob(b=>{const url=URL.createObjectURL(b),img=el('img'),a=el('a','حفظ الصورة');img.src=url;img.alt='بطاقة المنقية';img.style.width='100%';a.href=url;a.download='بطاقة-المنقية.png';box.textContent='';box.append(a,img);
+  const f=new File([b],'manqiya.png',{type:'image/png'});if(navigator.canShare?.({files:[f]})){const sh=el('button','مشاركة');sh.onclick=()=>navigator.share({files:[f]}).catch(()=>{});box.prepend(sh)}});
+}
+$('adv').onclick=async()=>{
+ const o=$('out'),k=+$('size').value,X=Math.max(0,+$('diff').value||0),sex=$('sex').value,gap=$('gap').value;o.hidden=false;o.textContent='';
+ const ok=C.filter(c=>c.mode!=2&&status(c)==='جاهزة'&&(!sex||(c.sex||'أنثى')===sex)&&sum(c)>=+$('min').value&&sum(c)<=+$('max').value&&(gap===''||c.gap<=+gap));
+ const own=ok.filter(c=>!c.market),mkt=ok.filter(c=>c.market);
+ if(!mkt.length||own.length+mkt.length<k){o.append(el('p','ارفع نياق سوق مقروءة، ويجب أن يكفي العدد.','bad'));return}
+ o.append(el('p','المستشار يحسب، قد يأخذ دقيقة…'));$('adv').disabled=true;
+ let r;try{r=await ask({type:'advise',args:[own,mkt,k,X]})}finally{$('adv').disabled=false}
+ o.textContent='';const all=[...own,...mkt],b=r.before;
+ o.append(el('h2','مستشار الشراء: الفرق المطلوب حتى '+X),el('p',b?'قبل الشراء: الفرق '+b.d+'، المجموع '+fmt(b.tot):'قبل الشراء: نياقك لا تكفي للعدد.'));
+ const list=r.found.length?r.found:r.near?[r.near]:[];
+ if(!r.found.length)o.append(el('p','لم أجد شراءً يحقق الهدف. هذا الأقرب.','bad'));
+ for(const q of list){const herd=q.ids.map(i=>all[i]),buy=herd.filter(c=>c.market);
+  o.append(el('h2','شراء '+buy.length+' بتكلفة '+fmt(q.cost),q.p?'bad':'good'),el('p','بعد الشراء: الفرق '+q.d+'، المجموع '+fmt(q.tot)));
+  for(const c of buy){const p=el('p','اشترِ: '+label(c)+' بسعر '+fmt(c.price));names(p,c);o.append(p)}
+  o.append(el('p','مع نياقك: '+herd.filter(c=>!c.market).map(label).join('، ')));
+  const bt=el('button','بطاقة هذه المنقية'),bx=el('div');bt.onclick=()=>makeCard(herd,bx);o.append(bt,bx)}
+ o.append(el('p','الترتيب حسب أقل عدد ثم السعر. البحث تقريبي، فقد يوجد خيار أقل أو أرخص.'));
+};
+$('goal').onchange=()=>{};
+$('add').onclick=()=>{C.push({name:'ناقة '+(C.length+1),sex:'أنثى'});save();draw()};
+let armed=false;$('clear').onclick=e=>{if(!armed){armed=true;e.target.textContent='اضغط مرة ثانية للتأكيد';return}armed=false;e.target.textContent='مسح الكل';C=[];save();draw()};
+draw();
+</script>
+<script type="module" src="lic.js"></script>
+</body>
+</html>

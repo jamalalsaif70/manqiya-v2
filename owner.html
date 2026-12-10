@@ -1,0 +1,27 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>OWNER</title>
+<style>body{font:16px/1.7 Tahoma,sans-serif;background:#191611;color:#f0e9da;max-width:700px;margin:auto;padding:16px}input,button{font:inherit;padding:8px;margin:3px;border-radius:8px;border:1px solid #3d372b;background:#242018;color:inherit}.c{border:1px solid #3d372b;border-radius:10px;padding:10px;margin:8px 0}code{direction:ltr;display:block;color:#e0a851}</style>
+<h1>OWNER</h1><p id="msg" role="status"></p>
+<form id="login"><input id="pw" type="password" placeholder="رمز المالك" required><button>دخول</button></form>
+<div id="panel" hidden><button id="out">تسجيل خروج</button>
+<p><input id="n" type="number" value="1" min="1" max="100" aria-label="العدد"><input id="note" placeholder="اسم المشتري (اختياري)"><button id="make">إنشاء كود</button></p>
+<p id="new"></p><input id="q" placeholder="بحث بالكود أو الاسم أو الحالة"><div id="list"></div></div>
+<script>
+const $=id=>document.getElementById(id);let session=sessionStorage.getItem('own')||'',items=[];
+const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const btn=(t,f)=>{const b=el('button',t);b.type='button';b.onclick=f;return b};
+const copy=t=>btn('نسخ',()=>navigator.clipboard.writeText(t).then(()=>$('msg').textContent='تم النسخ'));
+const show=on=>{$('panel').hidden=!on;$('login').hidden=on};
+async function api(d){const r=await fetch('/api/license',{method:'POST',body:JSON.stringify({session,...d})}),j=await r.json();if(!r.ok){$('msg').textContent=j.error;if(r.status===401)show(false);throw 0}return j}
+const date=t=>t?new Date(t).toLocaleDateString('en-GB'):'—';
+function draw(){$('list').textContent='';const q=$('q').value.trim().toUpperCase();
+ for(const i of items.filter(i=>(i.code+' '+i.note+' '+i.status).toUpperCase().includes(q))){
+  const d=el('div');d.className='c';d.append(el('code',i.code),el('div',i.status+(i.note?' • '+i.note:'')+' • أنشئ '+date(i.created)+' • فُعّل '+date(i.activated)),copy(i.code));
+  const act=(t,a,sure)=>{let armed=!sure;const b=btn(t,async()=>{if(!armed){armed=true;b.textContent='أكد: '+t;return}await api({action:a,code:i.code});load()});d.append(b)};
+  if(i.status!=='ملغي'){i.status==='موقوف'?act('تشغيل','resume'):act('إيقاف','suspend');act('فك الجهاز','reset',true);act('إلغاء نهائي','revoke',true)}
+  $('list').append(d)}}
+async function load(){items=(await api({action:'list'})).items;show(true);draw()}
+$('login').onsubmit=async e=>{e.preventDefault();session=(await api({action:'login',password:$('pw').value})).session;$('pw').value='';$('msg').textContent='';sessionStorage.setItem('own',session);load()};
+$('make').onclick=async()=>{const {codes}=await api({action:'create',count:$('n').value,note:$('note').value});$('new').textContent='';for(const c of codes)$('new').append(el('code',c));$('new').append(copy(codes.join('\n')));load()};
+$('q').oninput=draw;$('out').onclick=()=>{sessionStorage.removeItem('own');location.reload()};
+if(session)load();
+</script></html>
